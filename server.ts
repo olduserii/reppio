@@ -17,10 +17,11 @@ const LEGACY_PATTERNS = [
   'ipa-library',
   '18761',
   '18762',
-  'github.com',
+  'https://github.com',
+  'http://github.com',
+  'api.github.com',
   'githubusercontent.com',
   'gist.github',
-  'github',
 ];
 
 const TEXT_EXTENSIONS = new Set([
@@ -203,8 +204,25 @@ async function start() {
   } else {
     const {createServer: createViteServer} = await import('vite');
     const vite = await createViteServer({
-      server: {middlewareMode: true, hmr: false},
+      server: {middlewareMode: true, hmr: false, ws: false},
       appType: 'spa',
+    });
+    // Prevent Vite 8's injected /@vite/client from opening a WebSocket on port 24678 when HMR is disabled.
+    app.get('/@vite/client', (_req, res) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.send(
+        'const sheets=new Map();' +
+          'export const createHotContext=()=>({accept(){},dispose(){},prune(){},invalidate(){},on(){},off(){},send(){},data:{}});' +
+          'export const injectQuery=(id)=>id;' +
+          'export function updateStyle(id,content){' +
+          'let el=sheets.get(id);' +
+          'if(!el){el=document.createElement("style");el.setAttribute("type","text/css");el.setAttribute("data-vite-dev-id",id);document.head.appendChild(el);sheets.set(id,el);}' +
+          'el.textContent=content;' +
+          '}' +
+          'export function removeStyle(id){const el=sheets.get(id);if(el){el.remove();sheets.delete(id);}}' +
+          'export const ErrorOverlay=class{};\n',
+      );
     });
     app.use(vite.middlewares);
   }
