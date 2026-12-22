@@ -9,8 +9,8 @@ import (
 )
 
 const (
-	SessionCookie = "__Host-reppio"
-	CoreCookie    = "__Host-reppio-core"
+	SessionCookie = "__Host-reppio-portal"
+	CoreCookie    = "__Host-reppio"
 )
 
 var (

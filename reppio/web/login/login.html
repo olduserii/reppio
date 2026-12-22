@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1017" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Вход · Reppio</title>
+    <link rel="icon" href="/gate/shared/logo-dark.webp" />
+    <link rel="stylesheet" href="/gate/shared/theme.css" />
+    <link rel="stylesheet" href="/gate/login/login.css" />
+    <script defer src="/gate/shared/theme.js"></script>
+    <script defer src="/gate/login/login.js"></script>
+  </head>
+  <body class="reppio-login-body">
+    <main class="login-shell">
+      <header class="login-topbar">
+        <div class="login-brand">
+          <img data-logo src="/gate/shared/logo-dark.webp" alt="Reppio" width="36" height="36" />
+          <span>Reppio</span>
+        </div>
+        <div class="login-controls">
+          <button type="button" id="langToggle" class="login-ctrl-btn" aria-label="Сменить язык">RU</button>
+          <button type="button" data-theme-toggle class="login-ctrl-btn login-icon-btn" aria-label="Сменить тему">☀</button>
+        </div>
+      </header>
+
+      <section class="login-intro">
+        <h1 id="headline">Нужные приложения здесь</h1>
+        <p id="subtitle">
+          Даже те, которых нет в App Store и ваших «Покупках» — устанавливайте на iPhone и iPad без кабеля.
+        </p>
+      </section>
+
+      <section class="login-card" aria-labelledby="cardTitle">
+        <div class="login-card-head">
+          <div class="login-lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+            </svg>
+          </div>
+          <h2 id="cardTitle">Вход в Apple Account</h2>
+        </div>
+
+        <p id="cardHint" class="login-hint">Используется только для подключения к Apple.</p>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <label class="login-field" id="emailWrap">
+            <span id="emailLabel">Email или номер телефона <em>*</em></span>
+            <input id="emailInput" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+          </label>
+
+          <label class="login-field" id="passwordWrap">
+            <span id="passwordLabel">Пароль <em>*</em></span>
+            <div class="password-box">
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" required />
+              <button type="button" id="togglePass" class="eye-btn" aria-label="Показать пароль">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"></path>
+                  <circle cx="12" cy="12" r="2.8"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <label class="login-field" id="codeWrap" hidden>
+            <span id="codeLabel">Код подтверждения 2FA <em>*</em></span>
+            <input id="codeInput" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" />
+          </label>
+
+          <label class="login-remember" id="rememberWrap">
+            <input id="rememberInput" type="checkbox" checked />
+            <span id="rememberLabel">Запомнить меня</span>
+          </label>
+
+          <p id="errorBox" class="login-error" role="alert" hidden></p>
+
+          <button type="submit" id="submitBtn" class="login-submit">Войти</button>
+        </form>
+      </section>
+
+      <footer class="login-footer">Reppio</footer>
+
+      <a href="/gate/mini?back" id="backLink" class="login-back">← К покупке</a>
+    </main>
+  </body>
+</html>

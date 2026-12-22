@@ -1,0 +1,241 @@
+.reppio-login-body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse 75% 45% at 50% 0%, var(--panel-fade), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.login-shell {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 24%;
+  object-fit: cover;
+  outline: 1px solid var(--mark-border);
+}
+
+.login-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-ctrl-btn {
+  height: 38px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-icon-btn {
+  width: 38px;
+  min-width: 38px;
+  padding: 0;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.login-intro h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.login-intro p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--soft);
+}
+
+.login-card {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.login-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-lock {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--outline);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.login-card-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.login-hint {
+  margin: 12px 0 18px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-field em {
+  font-style: normal;
+  color: #ff6b81;
+}
+
+.login-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--text);
+  padding: 13px 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.login-field input:focus {
+  border-color: var(--accent);
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 46px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--soft);
+  cursor: pointer;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.login-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: #077acd;
+}
+
+.login-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--danger);
+  color: #ff8da8;
+  font-size: 13px;
+}
+
+.login-submit {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--button);
+  box-shadow: 0 4px 14px rgba(5, 124, 203, 0.25);
+  cursor: pointer;
+}
+
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.login-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--outline);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}

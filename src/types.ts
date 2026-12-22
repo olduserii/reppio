@@ -1,4 +1,4 @@
-export type AppTab = 'mini' | 'panel' | 'install' | 'arch';
+export type AppTab = 'mini' | 'login' | 'panel' | 'install' | 'arch';
 export type ThemeMode = 'dark' | 'light';
 
 export interface CatalogApp {

@@ -2,6 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {
   Boxes,
   Download,
+  LogIn,
   Moon,
   Shield,
   ShoppingBag,
@@ -10,6 +11,7 @@ import {
 import {AdminPanelView} from './components/AdminPanelView';
 import {ArchitectureView} from './components/ArchitectureView';
 import {InstallView} from './components/InstallView';
+import {LoginView} from './components/LoginView';
 import {MiniStoreView} from './components/MiniStoreView';
 import type {
   AppTab,
@@ -239,6 +241,7 @@ export default function App() {
   const navItems: Array<{id: AppTab; label: string; icon: typeof Boxes}> = [
     {id: 'arch', label: 'Архитектура Go', icon: Boxes},
     {id: 'mini', label: 'Магазин', icon: ShoppingBag},
+    {id: 'login', label: 'Вход', icon: LogIn},
     {id: 'panel', label: 'Админка', icon: Shield},
     {id: 'install', label: 'Установка', icon: Download},
   ];
@@ -324,6 +327,14 @@ export default function App() {
               setActiveInstallOrderId(ord.id);
               setTab('install');
             }}
+          />
+        ) : null}
+        {tab === 'login' ? (
+          <LoginView
+            theme={theme}
+            logoSrc={logoSrc}
+            onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            onBackToPurchase={() => setTab('mini')}
           />
         ) : null}
         {tab === 'panel' ? (

@@ -12,6 +12,8 @@ Environment=REPPIO_ADDR=127.0.0.1:18760
 Environment=REPPIO_DATA=/var/lib/reppio
 Environment=REPPIO_CACHE=/var/lib/reppio/catalog
 Environment=REPPIO_WEB=/opt/reppio/web
+# Optional: URL to your own index.v2.zip catalog release
+# Environment=REPPIO_STORE_INDEX_URL=https://ipa.abdm.dpdns.org/releases/latest/download/index.v2.zip
 ExecStart=/opt/reppio/reppio
 Restart=on-failure
 RestartSec=3s
