@@ -1,0 +1,33 @@
+[Unit]
+Description=Reppio unified Go service (store, Telegram bot, admin panel, OTA delivery)
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=reppio
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/reppio
+Environment=HOME=/var/lib/reppio
+Environment=REPPIO_ADDR=127.0.0.1:18760
+Environment=REPPIO_DATA=/var/lib/reppio
+Environment=REPPIO_CACHE=/var/lib/reppio/catalog
+Environment=REPPIO_WEB=/opt/reppio/web
+ExecStart=/opt/reppio/reppio
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# Reppio unified single-binary reverse proxy configuration.
+# Both public hosts terminate TLS in Caddy and forward straight to Reppio Go.
+
+ipa.abdm.dpdns.org {
+	reverse_proxy 127.0.0.1:18760 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+panel.abdm.dpdns.org {
+	request_body {
+		max_size 9437184
+	}
+	reverse_proxy 127.0.0.1:18760 {
+		header_up X-Real-IP {remote_host}
+	}
+}

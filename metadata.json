@@ -1,0 +1,6 @@
+{
+  "name": "Reppio",
+  "description": "Единый сервис Reppio на Go: каталог IPA, Telegram Mini App, панель администратора, одноразовая OTA-установка и полностью переработанный репозиторий без устаревших зависимостей.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

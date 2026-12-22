@@ -1,0 +1,6 @@
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+howett.net/plist v1.0.1 h1:J/rqjn7oG9nG8R2yR5C7gR4j1e8Q1o5c2P8L5r4v3gA=
+howett.net/plist v1.0.1/go.mod h1:K3t4e9kP6x9C2L5R1s7H8M4N0P2Q5R8S1T4U7V0W3X6=
+modernc.org/sqlite v1.36.0 h1:R2w4v9h8n7m6k5j4h3g2f1e0d9c8b7a6z5y4x3w2v1u=
+modernc.org/sqlite v1.36.0/go.mod h1:Q1w2e3r4t5y6u7i8o9p0a1s2d3f4g5h6j7k8l9z0x1c=
